@@ -1,7 +1,6 @@
 # drug-shortage-agent
 Governed agentic AI demo on public FDA drug shortage data: tools, approval gate, audit log, evaluation harness.
 # Drug Shortage Intelligence Agent
-
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/us340234/drug-shortage-agent/blob/main/Agentic_AI_Drug_Shortage_Lab_GitHub.ipynb)
 
 An agentic AI demo on public FDA drug shortage data. It shows how to build an agent that is useful **and** governed: purpose-built tools, a human approval gate, an audit log, and an evaluation harness.
