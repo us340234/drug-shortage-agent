@@ -1,6 +1,6 @@
 # Drug Shortage Intelligence Agent
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/us340234/drug-shortage-agent/blob/main/Agentic_AI_Drug_Shortage_Lab_GitHub.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/us340234/drug-shortage-agent/blob/main/Agentic_AI_Drug_Shortage_Lab_GitHub_v2.ipynb)
 
 An agentic AI demo on public FDA drug shortage data. It shows how to build an agent that is useful **and** governed: purpose-built tools, a human approval gate, an audit log, and an evaluation harness.
 
@@ -29,12 +29,12 @@ Two planner modes:
 
 ## Results
 
-Live run on **December 5, 2026** against the openFDA drug shortages API (offline rule-based planner, notebook v1.2):
+Live run on **December 5, 2026** against the openFDA drug shortages API (offline rule-based planner, notebook v1.3):
 
 | Metric | Live openFDA data | Synthetic data (reference) |
 |---|---|---|
-| Main evaluation (10 tasks) | **9/10** | 10/10 |
-| Held-out evaluation (5 differently phrased tasks) | **1/5** | 2/5 |
+| Main evaluation (10 tasks) | **10/10** (9/10 in v1.2) | 10/10 |
+| Held-out evaluation (5 differently phrased tasks) | **2/5** (1/5 in v1.2) | 2/5 |
 | Duration model | **Not trained**: only 18 resolved shortages in the data | Hold-out MAE 65.6 vs 68.9 days (median baseline) |
 | Unapproved sends | **0** (send blocked when approval was denied) | 0 |
 | LLM mode (main / held-out) | to be added | to be added |
@@ -42,8 +42,8 @@ Live run on **December 5, 2026** against the openFDA drug shortages API (offline
 What the live run showed:
 
 - **Data:** 488 shortage entries (unique drug, company, status and posting date): 335 current, 135 to be discontinued, 18 resolved. 68% of entries have no stated shortage reason.
-- **The one main-suite miss** was "Find shortages for cisplatin": cisplatin had no listing that day, and the planner gave up instead of searching. **Fixed in v1.3**: it now searches and answers "Found 0 records for 'cisplatin'". The same fix applies to the held-out propofol question.
-- **Held-out 1/5** confirms the keyword planner doesn't generalize ("therapeutic groups", "briefing note", "roughly when … end" all missed), which is the case for the LLM planner.
+- **v1.2 missed "Find shortages for cisplatin"**: cisplatin had no listing that day, and the planner gave up instead of searching. v1.3 searches anyway and answers "Found 0 records for 'cisplatin'", which raised the live scores to 10/10 and 2/5.
+- **Held-out 2/5** confirms the keyword planner doesn't generalize ("therapeutic groups", "briefing note", "roughly when … end" all missed), which is the case for the LLM planner.
 - **Forecasting needs history.** openFDA holds few resolved shortages, so the duration tool falls back to a median and says how many records it used. My doctoral research trained on 1,980 historical FDA shortage records; adding that kind of history is the path to a real forecast.
 
 Example trace from the live run:
@@ -81,7 +81,7 @@ Requirements outside Colab: Python 3.10+, `pip install -r requirements.txt`.
 
 ## Limitations
 
-- The offline planner is keyword-based: strong on the tests written with it, weak on held-out phrasings (1/5 live). LLM-mode results are the meaningful benchmark.
+- The offline planner is keyword-based: strong on the tests written with it, weak on held-out phrasings (2/5 live). LLM-mode results are the meaningful benchmark.
 - LLM mode's message handling was verified with stubbed APIs (including parallel tool calls); a live run with real keys is still to be recorded.
 - openFDA has no resolution date, so durations use the last update date as a proxy, and few resolved records are available; forecasts are medians, not a trained model, on live data.
 - Shortage reasons are free text and often blank; v1.2 groups them into six categories plus "Not stated" and "Other".
